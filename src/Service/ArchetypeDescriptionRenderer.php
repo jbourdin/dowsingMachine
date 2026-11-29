@@ -116,7 +116,7 @@ class ArchetypeDescriptionRenderer
                 }
 
                 $url = $this->urlGenerator->generate('app_archetype_show', ['slug' => $slug]);
-                if (null !== $variant && null !== $variantShortTag) {
+                if (null !== $variant) {
                     $url .= '#'.urlencode($variantShortTag);
                 }
 

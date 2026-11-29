@@ -93,9 +93,7 @@ class CardFanImageGenerator
         $realCardCount = \count($printings);
         $totalCardCount = max($realCardCount, $fullWidthCardCount);
 
-        $step = $totalCardCount > 1
-            ? min($desiredStep, (int) floor((self::MAX_SPREAD_WIDTH - $cardWidth) / ($totalCardCount - 1)))
-            : 0;
+        $step = min($desiredStep, (int) floor((self::MAX_SPREAD_WIDTH - $cardWidth) / ($totalCardCount - 1)));
 
         $spreadWidth = $cardWidth + ($totalCardCount - 1) * $step;
         $offsetX = (int) round((self::CANVAS_WIDTH - $spreadWidth) / 2);

@@ -120,7 +120,7 @@ class AdminPageController extends AbstractAppController
         $paginator = new Paginator($queryBuilder, fetchJoinCollection: true);
         $totalItems = \count($paginator);
         $totalPages = max(1, (int) ceil($totalItems / $perPage));
-        $sortableEnabled = null !== $category && 1 === $page;
+        $sortableEnabled = 1 === $page;
 
         return $this->render('admin/page/list.html.twig', [
             'contentPages' => $paginator,

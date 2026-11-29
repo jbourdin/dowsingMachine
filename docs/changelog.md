@@ -16,6 +16,17 @@ Items marked *(partial)* have scaffolding or basic functionality but are not yet
 
 ---
 
+## [1.15.5] — 2026-11-29
+
+Patch release: Symfony 8.2, and dev and CI moved to MySQL 8.4 to match production.
+
+### Infrastructure
+
+- **Symfony 8.2** — Dependency update from Symfony 8.1 to 8.2, with doctrine-bundle 3.4, PHPStan 2.3, PHPUnit 13.4 and about 90 other packages. The `symfony/security-csrf` 8.2 recipe makes the `authenticate`, `logout` and `switch_user` CSRF tokens stateless, so the login form is checked against the `Origin` / `Referer` header instead of a token in the session. `symfony/asset-mapper` is removed: the frontend is built with Encore and `importmap:install` did nothing. PHPStan 2.3 flagged four always-true guards, now removed with no behavior change. ([#842](https://github.com/jbourdin/dowsingMachine/pull/842))
+- **MySQL 8.4 in dev, CI and docs** — Production already ran MySQL 8.4, but dev, CI and the docs still used `mysql:8.0` with `serverVersion=8.0`, so migrations were generated for the wrong platform. Everything now uses `mysql:8.4` and `serverVersion=8.4.0` (DBAL compares against `8.4.0`, so `8.4` still selected the 8.0 platform). An existing local 8.0 volume upgrades in place with `docker compose up -d`. ([#841](https://github.com/jbourdin/dowsingMachine/pull/841))
+
+---
+
 ## [1.15.4] — 2026-11-26
 
 Patch release: 30th Celebration cards were dropped from deck lists, and a Symfony / Twig security update.

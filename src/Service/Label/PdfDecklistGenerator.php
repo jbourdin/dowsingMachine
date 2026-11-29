@@ -384,13 +384,9 @@ class PdfDecklistGenerator
         $lineHeightFactor = 1.35;
         $ptToMm = 0.353;
 
-        if ($totalLines > 0) {
-            $maxFontSizePt = $availableHeightMm / ($totalLines * $lineHeightFactor * $ptToMm);
+        $maxFontSizePt = $availableHeightMm / ($totalLines * $lineHeightFactor * $ptToMm);
 
-            return min(9.0, max(6.0, round($maxFontSizePt, 1)));
-        }
-
-        return 8.0;
+        return min(9.0, max(6.0, round($maxFontSizePt, 1)));
     }
 
     /**

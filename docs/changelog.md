@@ -16,6 +16,16 @@ Items marked *(partial)* have scaffolding or basic functionality but are not yet
 
 ---
 
+## [1.15.6] — 2026-12-17
+
+Patch release: security updates for PHP and JS dependencies.
+
+### Infrastructure
+
+- **Security updates** — `composer audit` flagged 22 packages and `npm audit` 15 (2 critical). Symfony 8.2.0 → 8.2.2 (http-foundation, http-kernel, http-client, serializer, validator, security-*, mime, form, routing…), guzzle 8.8.1, league/commonmark 2.10.14, plus routine minor and patch bumps (PHPStan 2.4, PHPUnit 13.5, Sentry). On the JS side, `npm audit fix` updates vite (dev-server RCE), minimatch, semver and terser, and a new `css-what: ^8.1.0` override covers the copies pulled by svgo and renderkid under Encore, since npm's own fix would have downgraded Encore to 1.8.2. Both audits are clean. ([#844](https://github.com/jbourdin/dowsingMachine/pull/844))
+
+---
+
 ## [1.15.5] — 2026-11-29
 
 Patch release: Symfony 8.2, and dev and CI moved to MySQL 8.4 to match production.

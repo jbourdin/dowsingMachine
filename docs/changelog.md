@@ -16,6 +16,16 @@ Items marked *(partial)* have scaffolding or basic functionality but are not yet
 
 ---
 
+## [1.15.7] — 2027-01-01
+
+Patch release: security updates for PHP and JS dependencies.
+
+### Infrastructure
+
+- **Security updates** — `composer audit` flagged 5 packages and `npm audit` 16. On the PHP side: egulias/email-validator 4.0.7 (SMTP command injection), twig/twig 3.32.1 (sandbox bypasses, autoescape), masterminds/html5 2.15.1 (sanitizer bypass, quadratic CPU use), league/commonmark 2.13.2 and nette/utils 4.1.7 (denial of service). On the JS side, `npm audit fix` updates js-yaml, parse5, minimatch and postcss-selector-parser (and bumps vite to 8.4.4), and new `domutils: ^4.1.2`, `css-select: ^7.0.0` and `htmlparser2: ^12.0.0` overrides cover the copies pulled by svgo and renderkid under Encore, since npm's own fix would have downgraded Encore to 0.33.0. The production asset build is unchanged. Both audits are clean. ([#846](https://github.com/jbourdin/dowsingMachine/pull/846))
+
+---
+
 ## [1.15.6] — 2026-12-17
 
 Patch release: security updates for PHP and JS dependencies.

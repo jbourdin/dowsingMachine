@@ -16,7 +16,7 @@
         "eluceo/ical": "^2.18",
         "endroid/qr-code": "^6.4.0",
         "friendlycaptcha/sdk": "^0.2.3",
-        "league/commonmark": "^2.10.14",
+        "league/commonmark": "^2.13.2",
         "league/flysystem": "^3.36.0",
         "league/flysystem-aws-s3-v3": "^3.35.3",
         "meilisearch/meilisearch-php": "^1.16.1",
@@ -54,7 +54,7 @@
         "symfony/yaml": "^8.2.2",
         "twig/extra-bundle": "^2.12|^3.31",
         "twig/intl-extra": "^3.31",
-        "twig/twig": "^2.12|^3.31.1"
+        "twig/twig": "^2.12|^3.32.1"
     },
     "config": {
         "allow-plugins": {
